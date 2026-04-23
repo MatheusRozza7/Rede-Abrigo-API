@@ -1,0 +1,251 @@
+{
+  "info": {
+    "_postman_id": "3c7d07f8-8d5a-4f85-bcf8-2b0f18f39e9a",
+    "name": "Rede Abrigo API",
+    "description": "Collection para testar a API Rede Abrigo (Node.js + Express + SQLite).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST /abrigos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status 201\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "var jsonData = pm.response.json();",
+              "if (jsonData && jsonData.id) {",
+              "  pm.collectionVariables.set(\"abrigoId\", jsonData.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Escola Municipal Centro\",\n  \"endereco\": \"Rua das Flores, 100\",\n  \"bairro\": \"Centro\",\n  \"cidade\": \"Porto Alegre\",\n  \"telefone\": \"(51) 99999-9999\",\n  \"capacidade_total\": 120,\n  \"vagas_disponiveis\": 45,\n  \"aceita_pets\": 1,\n  \"acessibilidade\": 1,\n  \"itens_necessarios\": \"agua, cobertores, alimentos\",\n  \"status\": \"aberto\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/abrigos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /abrigos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/abrigos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /abrigos/:id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/abrigos/{{abrigoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos",
+            "{{abrigoId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PUT /abrigos/:id",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Escola Municipal Centro Atualizada\",\n  \"endereco\": \"Rua das Flores, 100\",\n  \"bairro\": \"Centro\",\n  \"cidade\": \"Porto Alegre\",\n  \"telefone\": \"(51) 98888-7777\",\n  \"capacidade_total\": 120,\n  \"vagas_disponiveis\": 30,\n  \"aceita_pets\": 1,\n  \"acessibilidade\": 1,\n  \"itens_necessarios\": \"agua, cobertores, produtos de higiene\",\n  \"status\": \"aberto\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/abrigos/{{abrigoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos",
+            "{{abrigoId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DELETE /abrigos/:id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/abrigos/{{abrigoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos",
+            "{{abrigoId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /abrigos?cidade",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/abrigos?cidade=Porto%20Alegre",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /abrigos?bairro",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/abrigos?bairro=Centro",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /abrigos?status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/abrigos?status=aberto",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /abrigos?aceita_pets=1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/abrigos?aceita_pets=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /abrigos?acessibilidade=1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/abrigos?acessibilidade=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /abrigos?nome",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/abrigos?nome=Escola",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /abrigos?com_vagas=1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/abrigos?com_vagas=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "abrigos"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "abrigoId",
+      "value": "1"
+    }
+  ]
+}
